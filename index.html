@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fichadas</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4f46e5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fichadas"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f3f4f9;--card:#fff;--tx:#14161f;--mu:#6b7080;--ac:#4f46e5;--ac2:#7c3aed;--ok:#059669;--bad:#dc2626;--bd:#e4e6ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f16;--card:#171a24;--tx:#eef0f7;--mu:#8b91a5;--bd:#262a38;--ac:#818cf8;--ac2:#a78bfa;--ok:#34d399;--bad:#f87171}}
+:root[data-theme="dark"]{--bg:#0d0f16;--card:#171a24;--tx:#eef0f7;--mu:#8b91a5;--bd:#262a38;--ac:#818cf8;--ac2:#a78bfa;--ok:#34d399;--bad:#f87171}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{max-width:480px;margin:0 auto;padding:18px 16px 96px}
+h1{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:0 0 2px;font-weight:600}
+.date{font-size:15px;color:var(--mu);text-transform:capitalize}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px;margin-top:14px}
+.clock{font-size:54px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:center;margin:6px 0 2px}
+.chip{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--bg);color:var(--mu)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--mu)}
+.chip.ok{color:var(--ok)}.chip.ok i{background:var(--ok)}.chip.bad{color:var(--bad)}.chip.bad i{background:var(--bad)}
+.center{text-align:center}
+.big{width:172px;height:172px;border-radius:50%;border:0;margin:18px auto 6px;display:block;color:#fff;font-size:19px;font-weight:700;cursor:pointer;background:linear-gradient(145deg,var(--ac),var(--ac2));box-shadow:0 14px 34px -10px var(--ac);transition:transform .12s}
+.big:active{transform:scale(.96)}.big.out{background:linear-gradient(145deg,#f97316,#e11d48);box-shadow:0 14px 34px -10px #e11d48}
+.big small{display:block;font-weight:500;opacity:.85;font-size:12px;margin-top:4px}
+.big.off{filter:grayscale(.9);opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px}
+.stat span{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+.stat b{display:block;font-size:17px;margin-top:4px;font-variant-numeric:tabular-nums}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+h2{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--bd);font-size:15px;gap:8px}
+.row:first-of-type{border-top:0}
+.row .mu{color:var(--mu);font-size:13px}
+.btn{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:12px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.x{background:none;border:0;color:var(--mu);font-size:18px;cursor:pointer;padding:0 4px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--bd);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav div{display:flex;width:100%;max-width:480px}
+nav button{flex:1;border:0;background:none;color:var(--mu);font:600 12px inherit;font-family:inherit;padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:3px;align-items:center}
+nav button.on{color:var(--ac)}nav svg{width:22px;height:22px}
+label{display:block;font-size:12px;color:var(--mu);margin:12px 0 5px;font-weight:600}
+input,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{padding:11px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:600 14px inherit;font-family:inherit;cursor:pointer}
+.seg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet>div{background:var(--card);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center;z-index:30}
+#toast.on{opacity:1}
+.note{font-size:13px;color:var(--mu);line-height:1.45;margin:8px 0 0}
+.mnav{display:flex;align-items:center;justify-content:space-between}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px}.cal>b{font-size:11px;color:var(--mu);text-align:center;padding-bottom:2px}
+.cd{aspect-ratio:1;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:12px;font:600 14px inherit;font-family:inherit;position:relative;cursor:pointer;padding:0}
+.cd.wk{color:var(--mu)}.cd.td{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.cd u{position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ok)}
+.cd em{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%}
+.tag{font-size:11px;padding:3px 8px;border-radius:99px;background:var(--bg);color:var(--mu);font-weight:600}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-top:12px}.lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.warn{background:rgba(245,158,11,.14);border:1px solid #f59e0b;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-size:11px;text-transform:uppercase}
+@media print{:root:root:root{--bg:#fff;--card:#fff;--tx:#000;--mu:#555;--bd:#ccc;--ok:#047857;--bad:#b91c1c}nav,.np,#toast{display:none!important}body{padding:0;max-width:none}}
+</style></head>
+<body>
+<div id="app"></div>
+<nav><div id="nav"></div></nav>
+<div id="toast"></div>
+<script>
+let S={home:null,radius:150,target:480,geo:true,start:"09:00",tol:10,rin:15,rout:15,sched:null,bank0:0,bankFrom:"",ot:false,closed:[],events:null,days:{}};
+let TOK=localStorage.getItem("fx_tok")||"",URLX=localStorage.getItem("fx_url")||"";
+async function api(p,m="GET",b){
+if(!URLX){URLX=(prompt("Pegá la URL del backend (Apps Script)")||"").trim();if(!URLX)throw new Error("Falta la URL del backend");localStorage.setItem("fx_url",URLX)}
+if(!TOK){TOK=prompt("Clave de acceso")||"";if(!TOK)throw new Error("Falta la clave");localStorage.setItem("fx_tok",TOK)}
+const r=await fetch(URLX,{method:"POST",body:JSON.stringify({t:TOK,p,m,b})});let j;try{j=await r.json()}catch(e){throw new Error("Respuesta inválida: revisá la URL y que el acceso sea para cualquier persona")}
+if(j.code===401){TOK="";localStorage.removeItem("fx_tok");return api(p,m,b)}
+if(j.error)throw new Error(j.error);return j}
+const saveSet=()=>api("settings","PUT",{home:S.home,radius:S.radius,target:S.target,geo:S.geo,start:S.start,tol:S.tol,rin:S.rin,rout:S.rout,sched:S.sched,bank0:S.bank0,bankFrom:S.bankFrom,ot:S.ot,events:S.events}).catch(e=>toast(e.message));
+const save=()=>saveSet();
+async function load(){try{const j=await api("state");Object.assign(S,j.settings);S.sheetUrl=j.sheetUrl;S.closed=j.closed||[];if(!S.sched){S.sched=defSched();saveSet()}if(!S.events){S.events=seed();saveSet()}S.days={};
+for(const p of j.punches){const d=(S.days[p.day]??={punches:[],adj:[]});(p.void?(d.vp??=[]):d.punches).push({id:p.id,t:p.ts,type:p.type,src:p.src,note:p.note})}
+for(const a of j.adjustments)(S.days[a.day]??={punches:[],adj:[]}).adj.push({id:a.id,m:a.minutes,note:a.note});render()}catch(e){toast(e.message)}}
+const pad=n=>String(n).padStart(2,"0");
+const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const hm=t=>{const d=new Date(t);return pad(d.getHours())+":"+pad(d.getMinutes())};
+const fm=m=>{const s=m<0?"−":"+";m=Math.abs(Math.round(m));return s+Math.floor(m/60)+"h "+pad(m%60)+"m"};
+const dur=m=>{m=Math.max(0,Math.round(m));return Math.floor(m/60)+"h "+pad(m%60)+"m"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const target=k=>{const s=(S.sched||defSched())[new Date(k+"T12:00").getDay()];return !s||!s.on||nonWork(k)?0:Math.round(s.hours*60)};
+const get=k=>S.days[k]||{punches:[],adj:[]};
+const adjSum=k=>get(k).adj.reduce((a,x)=>a+x.m,0);
+function worked(k,now){let tot=0,open=null;for(const x of get(k).punches){if(x.type==="in")open=x.t;else if(open!=null){tot+=x.t-open;open=null}}if(open!=null&&now)tot+=now-open;return tot/60000}
+const diff=(k,now)=>worked(k,now)+adjSum(k)-target(k);
+const isIn=k=>{const p=get(k).punches;return p.length&&p[p.length-1].type==="in"};
+let tab="home",pos=null,geoErr=null,mon=new Date();
+function dist(){if(!S.home||!pos)return null;const R=6371000,r=Math.PI/180,a=(pos.lat-S.home.lat)*r,b=(pos.lng-S.home.lng)*r;const h=Math.sin(a/2)**2+Math.cos(S.home.lat*r)*Math.cos(pos.lat*r)*Math.sin(b/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+const dtxt=d=>d<1000?Math.round(d)+" m":(d/1000).toFixed(1)+" km";
+function startGeo(){if(!navigator.geolocation){geoErr="Este dispositivo no ofrece ubicación.";return}
+try{if(window.gw!=null)navigator.geolocation.clearWatch(window.gw);window.gw=navigator.geolocation.watchPosition(p=>{pos={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,t:Date.now()};geoErr=null;if(tab==="home")render()},e=>{geoErr=e.code===1?"Permiso de ubicación denegado.":"No pude obtener tu ubicación.";if(tab==="home")render()},{enableHighAccuracy:true,maximumAge:10000,timeout:25000})}catch(e){geoErr="Ubicación no disponible."}}
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2800)}
+function punch(){const od=openDay(),k=od||key(new Date()),type=od?"out":"in";
+if(S.geo){if(!S.home)return toast("Primero guardá tu domicilio en Ajustes.");if(!pos)return toast(geoErr||"Esperando tu ubicación…");if(Date.now()-pos.t>120000){retryGeo();return toast("Ubicación desactualizada, actualizando…")}if(pos.acc>120)return toast("Precisión baja (±"+Math.round(pos.acc)+" m). Esperá unos segundos o salí a un lugar abierto.");const d=dist();if(d>S.radius)return toast("Estás a "+dtxt(d)+" del domicilio. Acercate para fichar.")}
+const t=Date.now();api("punch","POST",{day:k,ts:t,type,lat:pos&&pos.lat,lng:pos&&pos.lng,acc:pos&&pos.acc}).then(()=>{load();toast((type==="in"?"Entrada":"Salida")+" registrada · "+hm(t))}).catch(e=>toast(e.message))}
+function home(){const k=cur(),d=get(k),inn=isIn(k),dd=dist();
+let chip;if(!S.geo)chip='<span class="chip"><i></i>Ubicación no exigida</span>';
+else if(!S.home)chip='<span class="chip bad"><i></i>Domicilio sin configurar</span>';
+else if(geoErr)chip='<span class="chip bad" onclick="retryGeo()"><i></i>'+esc(geoErr)+' Tocá para reintentar</span>';
+else if(dd==null)chip='<span class="chip"><i></i>Buscando ubicación…</span>';
+else if(pos.acc>120)chip='<span class="chip bad" onclick="retryGeo()"><i></i>Precisión baja · ±'+Math.round(pos.acc)+' m (tocá para reintentar)</span>';
+else chip=dd<=S.radius?'<span class="chip ok"><i></i>En el domicilio · '+dtxt(dd)+'</span>':'<span class="chip bad"><i></i>Lejos del domicilio · '+dtxt(dd)+'</span>';
+const can=!S.geo||(S.home&&dd!=null&&dd<=S.radius&&pos.acc<=120);
+return `${warn()}<h1>Fichadas</h1><div class="date">${new Date().toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"})}</div>
+<div class="card center"><div class="clock" id="clock"></div>${chip}
+<button class="big ${inn?"out":""} ${can?"":"off"}" onclick="punch()">${inn?"Fichar salida":"Fichar entrada"}<small>${inn?"Jornada en curso":"Comenzar jornada"}</small></button></div>
+<div class="grid"><div class="stat"><span>Trabajado</span><b id="wk"></b></div><div class="stat"><span>Jornada</span><b>${dur(target(k))}</b></div><div class="stat"><span>Diferencia</span><b id="df"></b></div></div>
+<div class="card"><h2>Fichadas de hoy <button class="btn" onclick="fixForm('${k}')">Olvidé fichar</button></h2>${d.punches.length?d.punches.map(p=>`<div class="row" onclick="fixForm('${k}',${p.id||0})" style="cursor:pointer"><span>${p.type==="in"?"Entrada":"Salida"} ${p.src==="manual"?'<span class="tag">Manual</span>':""}</span><b>${hm(p.t)}</b></div>`).join(""):'<div class="mu note">Todavía no fichaste hoy.</div>'}${(d.vp||[]).map(p=>`<div class="row mu" style="text-decoration:line-through"><span>${p.type==="in"?"Entrada":"Salida"} anulada</span><b>${hm(p.t)}</b></div>`).join("")}<p class="note">Tocá una fichada para corregirla: queda registrada como manual y la original se conserva anulada.</p></div>
+<div class="card"><h2>Ajustes del día <button class="btn pri" onclick="adjForm('${k}')">+ Ajuste</button></h2>${adjList(k)||'<div class="mu note">Sin ajustes. Sumá o restá minutos/horas con su detalle.</div>'}</div>`}
+function adjList(k){return get(k).adj.map((a,i)=>`<div class="row"><div><b class="${a.m>=0?"pos":"neg"}">${fm(a.m)}</b><div class="mu">${esc(a.note||"Sin detalle")}</div></div><button class="x" onclick="delAdj('${k}',${i})">✕</button></div>`).join("")}
+function delAdj(k,i){const a=S.days[k].adj[i];api("adj/"+a.id,"DELETE").then(()=>{S.days[k].adj.splice(i,1);render()}).catch(e=>toast(e.message))}
+let sign=1;
+function adjForm(k){sign=1;const s=document.createElement("div");s.className="sheet";s.id="sheet";
+s.innerHTML=`<div><h2>Nuevo ajuste</h2><div class="seg"><button id="sp" class="on" onclick="setSign(1)">+ De más</button><button id="sn" onclick="setSign(-1)">− De menos</button></div>
+<div class="two"><div><label>Horas</label><input id="ah" type="number" inputmode="numeric" min="0" value="0"></div><div><label>Minutos</label><input id="am" type="number" inputmode="numeric" min="0" value="0"></div></div>
+<label>Fecha</label><input id="ad" type="date" value="${k}">
+<label>Detalle (motivo)</label><input id="an" type="text" placeholder="Ej.: hora extra, llegada tarde, trámite…">
+<button class="btn" style="width:100%;margin-top:14px" onclick="fixForm($('ad').value)">+ Agregar fichada olvidada</button><div class="two" style="margin-top:12px"><button class="btn" onclick="closeSheet()">Cancelar</button><button class="btn pri" onclick="addAdj()">Guardar</button></div></div>`;
+s.addEventListener("click",e=>{if(e.target===s)closeSheet()});document.body.appendChild(s)}
+function setSign(v){sign=v;$("sp").classList.toggle("on",v>0);$("sn").classList.toggle("on",v<0)}
+function closeSheet(){const s=$("sheet");if(s)s.remove()}
+function addAdj(){const m=(+$("ah").value||0)*60+(+$("am").value||0),k=$("ad").value;if(!m||!k)return toast("Ingresá horas o minutos.");
+const note=$("an").value.trim().slice(0,120);api("adj","POST",{day:k,minutes:sign*m,note}).then(r=>{(S.days[k]??={punches:[],adj:[]}).adj.push({id:r.id,m:sign*m,note});closeSheet();render();toast("Ajuste guardado")}).catch(e=>toast(e.message))}
+function hist(){const y=mon.getFullYear(),mo=mon.getMonth(),pre=y+"-"+pad(mo+1)+"-";
+const ks=Object.keys(S.days).filter(k=>k.startsWith(pre)&&(S.days[k].punches.length||S.days[k].adj.length)).sort().reverse();
+const now=Date.now(),tk=key(new Date()),tot=ks.reduce((a,k)=>a+diff(k,k===tk?now:0),0),w=ks.reduce((a,k)=>a+worked(k,k===tk?now:0),0);
+return `<h1>Historial</h1><div class="card"><div class="mnav"><button class="btn" onclick="chMon(-1)">‹</button><b style="text-transform:capitalize">${mon.toLocaleDateString("es-AR",{month:"long",year:"numeric"})}</b><button class="btn" onclick="chMon(1)">›</button></div>
+<div class="grid" style="margin-top:14px"><div class="stat"><span>Días</span><b>${ks.length}</b></div><div class="stat"><span>Trabajado</span><b>${dur(w)}</b></div><div class="stat"><span>Balance</span><b class="${tot>=0?"pos":"neg"}">${fm(tot)}</b></div></div></div>
+<div class="card">${ks.length?ks.map(k=>{const d=diff(k,k===tk?now:0),p=get(k).punches,f=p[0],l=p[p.length-1];return `<div class="row" onclick="adjForm('${k}')" style="cursor:pointer"><div><b>${new Date(k+"T12:00").toLocaleDateString("es-AR",{weekday:"short",day:"numeric"})}</b><div class="mu">${f?hm(f.t)+(l&&l.type==="out"?" – "+hm(l.t):" – en curso"):"Solo ajustes"} · ${dur(worked(k,k===tk?now:0))}${adjSum(k)?" · ajuste "+fm(adjSum(k)):""}</div></div><b class="${d>=0?"pos":"neg"}">${fm(d)}</b></div>`}).join(""):'<div class="mu note">Sin registros este mes.</div>'}<p class="note">Tocá un día para agregarle un ajuste.</p></div>`}
+function chMon(n){mon=new Date(mon.getFullYear(),mon.getMonth()+n,1);render()}
+function sett(){return `<h1>Ajustes</h1>
+<div class="card"><h2>Domicilio</h2><div class="mu note" style="margin:0 0 10px">${S.home?"Guardado: "+S.home.lat.toFixed(5)+", "+S.home.lng.toFixed(5):"Todavía no guardaste tu domicilio."}</div>
+<button class="btn pri" onclick="setHome()">Usar mi ubicación actual como domicilio</button>
+<label>Radio permitido (metros)</label><input id="rad" type="number" inputmode="numeric" value="${S.radius}" onchange="S.radius=Math.max(30,+this.value||150);save()">
+<label>Exigir estar cerca para fichar</label><div class="seg"><button class="${S.geo?"on":""}" onclick="S.geo=true;save();render()">Sí</button><button class="${S.geo?"":"on"}" onclick="S.geo=false;save();render()">No</button></div>
+<p class="note">Guardá el domicilio estando en tu casa. Si el celu bloquea la ubicación, podés desactivar la exigencia.</p></div>
+<div class="card"><h2>Jornada</h2>${["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"].map((n,i)=>{const d=(i+1)%7,s=(S.sched||defSched())[d];return `<div class="row"><label style="margin:0;display:flex;gap:8px;align-items:center;width:70px"><input type="checkbox" style="width:auto" ${s.on?"checked":""} onchange="setSch(${d},'on',this.checked)">${n}</label><input type="time" style="width:116px" value="${s.start}" onchange="setSch(${d},'start',this.value)"><input type="number" style="width:76px" step="0.25" min="0" max="24" value="${s.hours}" onchange="setSch(${d},'hours',+this.value)"></div>`}).join("")}<p class="note">Por día: tildá si trabajás, hora de entrada y horas de jornada. Turno nocturno: poné la hora de inicio (ej. 22:00) y la salida del día siguiente se une a esa jornada.</p><label>Tolerancia (minutos)</label><input type="number" inputmode="numeric" value="${S.tol}" onchange="S.tol=Math.max(0,+this.value||0);save()"><label>Aviso si no fichás entrada (min después del horario)</label><input type="number" inputmode="numeric" value="${S.rin}" onchange="S.rin=Math.max(0,+this.value||0);save()"><label>Aviso de salida (min después de cumplir la jornada)</label><input type="number" inputmode="numeric" value="${S.rout}" onchange="S.rout=Math.max(0,+this.value||0);save()"><label>Banco de horas: saldo inicial (horas, + o −)</label><input type="number" step="0.25" value="${S.bank0}" onchange="S.bank0=+this.value||0;save()"><label>Contar el banco desde</label><input type="date" value="${S.bankFrom}" onchange="S.bankFrom=this.value;save();render()"><label>Calcular horas extra 50% / 100%</label><div class="seg"><button class="${S.ot?"on":""}" onclick="S.ot=true;save();render()">Sí</button><button class="${S.ot?"":"on"}" onclick="S.ot=false;save();render()">No</button></div><p class="note">Los días sin jornada (fin de semana, feriados, vacaciones, licencias) cuentan completos como extra al 100%; el sábado hasta las 13:00, al 50%. Es una referencia: depende de tu convenio.</p></div>
+<div class="card"><h2>Datos</h2><p class="note" style="margin:0 0 10px">Se guardan en tu planilla de Google Sheets.</p><button class="btn" style="margin-right:8px" onclick="window.open(S.sheetUrl)">Abrir planilla</button><button class="btn" style="margin-right:8px" onclick="verify()">Verificar integridad</button><button class="btn" onclick="localStorage.removeItem('fx_url');localStorage.removeItem('fx_tok');location.reload()">Cambiar conexión</button><button class="btn" onclick="if(confirm('¿Borrar todas las fichadas?')){api('all','DELETE').then(()=>{S.days={};render()})}">Borrar todo el historial</button></div>`}
+function setHome(){if(!pos)return toast(geoErr||"Esperando ubicación… probá en unos segundos.");S.home={lat:pos.lat,lng:pos.lng};save();render();toast("Domicilio guardado")}
+function kpi(){const pre=mon.getFullYear()+"-"+pad(mon.getMonth()+1)+"-",tk=key(new Date()),now=Date.now(),ks=Object.keys(S.days).filter(k=>k.startsWith(pre)&&get(k).punches.length).sort();
+const w=ks.map(k=>worked(k,k===tk?now:0)),ds=ks.map(k=>diff(k,k===tk?now:0)),sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>a.length?sum(a)/a.length:null,mins=t=>{const d=new Date(t);return d.getHours()*60+d.getMinutes()};
+const ins=ks.map(k=>mins(get(k).punches[0].t)),outs=ks.map(k=>get(k).punches.filter(p=>p.type==="out").pop()).filter(Boolean).map(p=>mins(p.t));
+const clk=m=>m==null?"—":pad(Math.floor(m/60))+":"+pad(Math.round(m%60)),ok=ks.filter((k,i)=>{const sc=(S.sched||defSched())[new Date(k+"T12:00").getDay()],[h,m]=(sc.start||"09:00").split(":").map(Number);return ins[i]<=h*60+m+S.tol}).length;
+const E=S.events||[],yr=String(mon.getFullYear()),cn=x=>E.filter(e=>e.k===x&&e.d.startsWith(yr)&&schedOn(e.d)).length,bk=bankCards(ks),allp=ks.flatMap(k=>get(k).punches),vp=allp.length?Math.round(allp.filter(p=>p.src!=="manual").length/allp.length*100)+"%":"—";const adj=ks.flatMap(k=>get(k).adj.map(a=>a.m)),n=ks.length,bi=ds.indexOf(Math.max(...ds)),wi=ds.indexOf(Math.min(...ds));
+const dl=i=>new Date(ks[i]+"T12:00").toLocaleDateString("es-AR",{weekday:"short",day:"numeric"})+" "+fm(ds[i]);
+const c=(l,v,x="")=>`<div class="stat"><span>${l}</span><b class="${x}">${v}</b></div>`,sd=sum(ds);
+return `<h1>KPIs</h1><div class="card"><div class="mnav"><button class="btn" onclick="chMon(-1)">‹</button><b style="text-transform:capitalize">${mon.toLocaleDateString("es-AR",{month:"long",year:"numeric"})}</b><button class="btn" onclick="chMon(1)">›</button></div></div>
+${dias()}<h2 style="margin:18px 0 0">Rendimiento del mes</h2><div class="grid" style="grid-template-columns:1fr 1fr">${c("Horas trabajadas",dur(sum(w)))}${c("Balance del mes",fm(sd),sd>=0?"pos":"neg")}${c("Promedio diario",n?dur(avg(w)):"—")}${c("Días con registro",n)}${c("Entrada promedio",clk(avg(ins)))}${c("Salida promedio",clk(avg(outs)))}${c("Puntualidad",n?Math.round(ok/n*100)+"%":"—")}${c("Jornadas cumplidas",n?Math.round(ds.filter(d=>d>=0).length/n*100)+"%":"—")}${c("Mejor día",n?dl(bi):"—")}${c("Peor día",n?dl(wi):"—")}${c("Ajustes de más",fm(sum(adj.filter(m=>m>0))),"pos")}${c("Ajustes de menos",fm(sum(adj.filter(m=>m<0))),"neg")}${c("Fichadas por GPS",vp)}${c("Vacaciones "+yr,cn("vac")+" d")}${c("Licencias "+yr,cn("lic")+" d")}${c("Enfermedad "+yr,cn("enf")+" d")}${bk}</div><button class="btn pri" style="width:100%;margin-top:14px" onclick="tab='sum';render()">Resumen del mes (PDF)</button>`}
+const KN={feriado:"Feriado",libre:"Día libre",vac:"Vacaciones",lic:"Licencia",enf:"Enfermedad",hito:"Importante"};
+const ev=d=>(S.events||[]).filter(e=>e.d===d);
+const nonWork=d=>ev(d).some(e=>e.k!=="hito");
+const isWd=d=>target(d)>0;
+const addD=(k,n)=>{const d=new Date(k+"T12:00");d.setDate(d.getDate()+n);return key(d)};
+function wdays(a,b){let n=0,k=a;while(k<=b){if(isWd(k))n++;k=addD(k,1)}return n}
+function seed(){const F=[["2026-01-01","Año Nuevo"],["2026-02-16","Carnaval"],["2026-02-17","Carnaval"],["2026-03-24","Día de la Memoria"],["2026-04-02","Día de Malvinas"],["2026-04-03","Viernes Santo"],["2026-05-01","Día del Trabajador"],["2026-05-25","Revolución de Mayo"],["2026-06-15","Paso a la Inmortalidad de Güemes"],["2026-06-20","Día de la Bandera"],["2026-07-09","Día de la Independencia"],["2026-08-17","Paso a la Inmortalidad de San Martín"],["2026-10-12","Diversidad Cultural"],["2026-11-23","Soberanía Nacional"],["2026-12-08","Inmaculada Concepción"],["2026-12-25","Navidad"]],P=["2026-03-23","2026-07-10","2026-12-07"],H=[["2026-12-18","Aguinaldo (2.ª cuota)"],["2027-06-30","Aguinaldo (1.ª cuota)"],["2027-12-18","Aguinaldo (2.ª cuota)"]];let i=0;const id=()=>"s"+i++;
+return [...F.map(([d,n])=>({id:id(),d,n,k:"feriado"})),...P.map(d=>({id:id(),d,n:"Puente turístico (según tu empresa)",k:"hito"})),...H.map(([d,n])=>({id:id(),d,n,k:"hito"}))]}
+function dias(){const t=key(new Date()),now=Date.now(),y=mon.getFullYear(),mo=mon.getMonth(),a0=key(new Date(y,mo,1)),z=key(new Date(y,mo+1,0)),w0=new Date(),E=S.events||[];w0.setDate(w0.getDate()-(w0.getDay()+6)%7);
+const f=get(t).punches.length?addD(t,1):t;
+const rng=(a,b)=>{let d=0,m=0,h=0,ob=0,k=a;while(k<=b){if(isWd(k)){if(get(k).punches.length)d++;else if(k<t&&!get(k).adj.length)m++}h+=worked(k,k===t?now:0)+adjSum(k);ob+=target(k);k=addD(k,1)}return{tot:wdays(a,b),d,m,h,ob,l:f<=b?wdays(f>a?f:a,b):0}};
+const M=rng(a0,z),ws=key(w0),W=rng(ws,addD(ws,6)),dd=d=>Math.round((new Date(d+"T12:00")-new Date(t+"T12:00"))/864e5);
+const c=(l,v,x="")=>`<div class="stat"><span>${l}</span><b class="${x}">${v}</b></div>`;
+const nx=E.filter(e=>e.d>=t).sort((p,q)=>p.d<q.d?-1:p.d>q.d?1:0).slice(0,5);
+return `<h2 style="margin:18px 0 0">Días laborables · mes</h2><div class="grid" style="grid-template-columns:1fr 1fr">${c("Hábiles del mes",M.tot)}${c("Trabajados",M.d,"pos")}${c("Quedan (con hoy)",M.l)}${c("Ausencias",M.m,M.m?"neg":"")}${c("Horas objetivo",dur(M.ob))}${c("Horas que faltan",dur(Math.max(0,M.ob-M.h)))}</div>
+<h2 style="margin:18px 0 0">Esta semana</h2><div class="grid">${c("Hábiles",W.tot)}${c("Trabajados",W.d,"pos")}${c("Quedan",W.l)}</div>
+<div class="card"><h2>Próximas fechas</h2>${nx.length?nx.map(e=>{const n=dd(e.d);return `<div class="row"><div><b>${esc(e.n)}</b><div class="mu">${new Date(e.d+"T12:00").toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short"})} · ${wdays(t,e.d)} hábiles</div></div><b>${n===0?"Hoy":n+" d"}</b></div>`}).join(""):'<div class="mu note">Sin fechas próximas. Agregalas desde el calendario.</div>'}</div>`}
+function cal(){const y=mon.getFullYear(),mo=mon.getMonth(),pre=y+"-"+pad(mo+1)+"-",t=key(new Date()),off=(new Date(y,mo,1).getDay()+6)%7,nd=new Date(y,mo+1,0).getDate();
+let cells="";for(let i=0;i<off;i++)cells+="<i></i>";
+for(let d=1;d<=nd;d++){const k=pre+pad(d),es=ev(k),col=es.some(e=>e.k==="feriado")?"var(--bad)":es.some(e=>e.k==="vac")?"#0ea5e9":es.some(e=>e.k==="lic")?"#14b8a6":es.some(e=>e.k==="enf")?"#ec4899":es.some(e=>e.k==="libre")?"#f59e0b":es.length?"var(--ac)":"",wk=new Date(k+"T12:00").getDay()%6===0;
+cells+=`<button class="cd ${k===t?"td":""} ${wk?"wk":""}" onclick="dayForm('${k}')">${d}${get(k).punches.length?"<u></u>":""}${col?`<em style="background:${col}"></em>`:""}</button>`}
+const l=(S.events||[]).filter(e=>e.d.startsWith(pre)).sort((p,q)=>p.d<q.d?-1:1);
+return `<h1>Calendario</h1><div class="card"><div class="mnav"><button class="btn" onclick="chMon(-1)">‹</button><b style="text-transform:capitalize">${mon.toLocaleDateString("es-AR",{month:"long",year:"numeric"})}</b><button class="btn" onclick="chMon(1)">›</button></div>
+<div class="cal">${["L","M","M","J","V","S","D"].map(x=>"<b>"+x+"</b>").join("")}${cells}</div>
+<div class="lg"><span><i style="background:var(--bad)"></i>Feriado</span><span><i style="background:#0ea5e9"></i>Vacaciones</span><span><i style="background:#14b8a6"></i>Licencia</span><span><i style="background:#ec4899"></i>Enfermedad</span><span><i style="background:#f59e0b"></i>Día libre</span><span><i style="background:var(--ac)"></i>Importante</span><span><i style="background:var(--ok)"></i>Fichaste</span></div></div>
+<div class="card"><h2>Fechas del mes</h2>${l.length?l.map(e=>`<div class="row" onclick="dayForm('${e.d}')" style="cursor:pointer"><div><b>${esc(e.n)}</b><div class="mu">${new Date(e.d+"T12:00").toLocaleDateString("es-AR",{weekday:"short",day:"numeric"})}</div></div><span class="tag">${KN[e.k]}</span></div>`).join(""):'<div class="mu note">Sin fechas cargadas. Tocá un día para agregar una.</div>'}<p class="note">Los feriados y días libres no cuentan como días hábiles ni suman horas de jornada.</p></div>`}
+function dayForm(k){closeSheet();const s=document.createElement("div");s.className="sheet";s.id="sheet";
+s.innerHTML=`<div><h2 style="text-transform:capitalize">${new Date(k+"T12:00").toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"})}</h2>${ev(k).map(e=>`<div class="row"><div><b>${esc(e.n)}</b> <span class="tag">${KN[e.k]}</span></div><button class="x" onclick="delEv('${e.id}')">✕</button></div>`).join("")}
+<label>Nuevo evento</label><input id="en" type="text" placeholder="Ej.: vacaciones, examen, cumpleaños…"><label>Hasta (opcional, para varios días)</label><input id="eh" type="date"><label>Tipo</label><select id="ek"><option value="hito">Fecha importante (no cambia los hábiles)</option><option value="vac">Vacaciones (no hábil)</option><option value="lic">Licencia (no hábil)</option><option value="enf">Enfermedad (no hábil)</option><option value="libre">Otro día libre (no hábil)</option><option value="feriado">Feriado (no hábil)</option></select>
+<div class="two" style="margin-top:16px"><button class="btn" onclick="closeSheet()">Cerrar</button><button class="btn pri" onclick="addEv('${k}')">Guardar</button></div></div>`;
+s.addEventListener("click",e=>{if(e.target===s)closeSheet()});document.body.appendChild(s)}
+function addEv(k){const n=$("en").value.trim().slice(0,60);if(!n)return toast("Poné un nombre.");const to=$("eh").value||k;S.events=S.events||[];let d=k,i=0;while(d<=to&&i<60){S.events.push({id:Date.now().toString(36)+i,d,n,k:$("ek").value});d=addD(d,1);i++}saveSet();closeSheet();render()}
+function delEv(id){S.events=S.events.filter(e=>e.id!==id);saveSet();closeSheet();render()}
+const defSched=()=>{const o={};for(let i=0;i<7;i++)o[i]=i>0&&i<6?{on:true,start:S.start||"09:00",hours:S.target/60}:{on:false,start:"09:00",hours:0};return o};
+const schedOn=d=>((S.sched||defSched())[new Date(d+"T12:00").getDay()]||{}).on;
+function openDay(){const t=key(new Date());for(const k of [t,addD(t,-1)]){if(isIn(k)){const p=get(k).punches;if(Date.now()-p[p.length-1].t<20*3600e3)return k}}return null}
+const cur=()=>openDay()||key(new Date());
+function retryGeo(){geoErr=null;pos=null;startGeo();render();toast("Buscando ubicación…")}
+function setSch(d,f,v){S.sched=S.sched||defSched();S.sched[d][f]=v;save();render()}
+function closeMonth(m){if(confirm("¿Cerrar "+m+"? Después no se podrán corregir fichadas ni ajustes de ese mes."))api("close","POST",{month:m}).then(()=>{load();toast("Mes cerrado")}).catch(e=>toast(e.message))}
+function extras(k,now){const w=worked(k,now)+adjSum(k);if(isWd(k))return{h50:Math.max(0,w-target(k)),h100:0};
+let m50=0;if(new Date(k+"T12:00").getDay()===6&&!(S.events||[]).some(e=>e.d===k&&e.k==="feriado")){const cut=new Date(k+"T13:00").getTime();let o=null;for(const x of get(k).punches){if(x.type==="in")o=x.t;else if(o!=null){m50+=Math.max(0,Math.min(x.t,cut)-o)/60000;o=null}}if(o!=null)m50+=Math.max(0,Math.min(now||o,cut)-o)/60000}
+m50=Math.max(0,Math.min(m50,w));return{h50:m50,h100:Math.max(0,w-m50)}}
+function bankCards(ks){const now=Date.now(),t=key(new Date()),all=Object.keys(S.days).filter(k=>k>=(S.bankFrom||"0000")&&(get(k).punches.length||get(k).adj.length)&&!(k===t&&isIn(k)));
+const bank=all.reduce((a,k)=>a+diff(k,0),0)+(+S.bank0||0)*60;
+let x=`<div class="stat"><span>Banco de horas</span><b class="${bank>=0?"pos":"neg"}">${fm(bank)}</b></div>`;
+if(S.ot){let a=0,b=0;ks.forEach(k=>{const e=extras(k,k===t?now:0);a+=e.h50;b+=e.h100});x+=`<div class="stat"><span>Extras 50%</span><b>${dur(a)}</b></div><div class="stat"><span>Extras 100%</span><b>${dur(b)}</b></div>`}return x}
+function warn(){const tk=key(new Date()),n=new Date(),m=n.getHours()*60+n.getMinutes(),od=openDay();let t="";
+if(od){const t0=target(od)||480;if(worked(od,Date.now())>=t0+S.rout)t="Ya cumpliste tu jornada y seguís con la entrada abierta: fichá la salida."}
+else if(isWd(tk)&&!get(tk).punches.length){const sc=(S.sched||defSched())[n.getDay()],[h,mm]=(sc.start||"09:00").split(":").map(Number);if(m>=h*60+mm+S.rin&&m<h*60+mm+Math.round(sc.hours*60))t="Pasaron "+(m-h*60-mm)+" min de tu hora de entrada y todavía no fichaste."}
+return t?`<div class="warn">⏰ ${t}</div>`:""}
+function fixForm(k,id){closeSheet();const p=id?get(k).punches.find(x=>x.id===id):null,s=document.createElement("div");s.className="sheet";s.id="sheet";
+s.innerHTML=`<div><h2>${p?"Corregir fichada":"Fichada olvidada"}</h2><p class="note" style="margin:0">Queda registrada como manual, con tu motivo${p?", y la original se conserva anulada":""}. Se puede cargar hasta 7 días atrás.</p>
+<label>Tipo</label><select id="ft" ${p?"disabled":""}><option value="in" ${p&&p.type==="in"?"selected":""}>Entrada</option><option value="out" ${p&&p.type==="out"?"selected":""}>Salida</option></select>
+<div class="two"><div><label>Fecha</label><input id="fd" type="date" value="${k}" ${p?"disabled":""}></div><div><label>Hora</label><input id="fh" type="time" value="${p?hm(p.t):""}"></div></div>
+<label>Motivo (obligatorio)</label><input id="fr" type="text" placeholder="Ej.: me olvidé, falló el GPS…">
+<div class="two" style="margin-top:16px"><button class="btn" onclick="closeSheet()">Cancelar</button><button class="btn pri" onclick="saveFix(${id||0})">Guardar</button></div></div>`;
+s.addEventListener("click",e=>{if(e.target===s)closeSheet()});document.body.appendChild(s)}
+function saveFix(id){const d=$("fd").value,h=$("fh").value,r=$("fr").value.trim();if(!d||!h||r.length<5)return toast("Completá fecha, hora y motivo.");
+api("fix","POST",{id:id||undefined,day:d,ts:new Date(d+"T"+h).getTime(),type:$("ft").value,reason:r}).then(()=>{closeSheet();load();toast("Fichada registrada como manual")}).catch(e=>toast(e.message))}
+function verify(){api("verify").then(r=>toast(r.ok?"Registro íntegro ("+r.n+" eventos)":"Alteración detectada en el evento #"+r.at)).catch(e=>toast(e.message))}
+function resumen(){const pre=mon.getFullYear()+"-"+pad(mon.getMonth()+1)+"-",t=key(new Date()),now=Date.now(),ks=Object.keys(S.days).filter(k=>k.startsWith(pre)&&(get(k).punches.length||get(k).adj.length)).sort();let tw=0,td=0,nm=0;const mk=pre.slice(0,7),cl=(S.closed||[]).find(c=>c.m===mk),cb=cl?`<span class="tag">Cerrado el ${new Date(cl.ts).toLocaleDateString("es-AR")}</span>`:(mk<key(new Date()).slice(0,7)?`<button class="btn" onclick="closeMonth('${mk}')">Cerrar mes</button>`:"");
+const rows=ks.map(k=>{const p=get(k).punches,f=p[0],l=[...p].reverse().find(x=>x.type==="out"),w=worked(k,k===t?now:0),d=diff(k,k===t?now:0),a=adjSum(k),man=p.filter(x=>x.src==="manual").length;tw+=w;td+=d;nm+=man;
+return `<tr><td>${k.slice(8)}/${k.slice(5,7)}</td><td>${f?hm(f.t):"—"}</td><td>${l?hm(l.t):"—"}</td><td>${dur(w)}</td><td>${a?fm(a):""}</td><td class="${d>=0?"pos":"neg"}">${fm(d)}</td><td>${man?man+" manual. ":""}${esc(get(k).adj.map(x=>x.note).filter(Boolean).join("; "))}</td></tr>`}).join("");
+return `<div class="np"><button class="btn" onclick="tab='kpi';render()">‹ Volver</button> <button class="btn pri" onclick="print()">Guardar como PDF</button> ${cb}</div>
+<h1 style="margin-top:14px">Resumen de fichadas</h1><div class="date">${mon.toLocaleDateString("es-AR",{month:"long",year:"numeric"})}</div>
+<div class="grid"><div class="stat"><span>Días</span><b>${ks.length}</b></div><div class="stat"><span>Trabajado</span><b>${dur(tw)}</b></div><div class="stat"><span>Balance</span><b class="${td>=0?"pos":"neg"}">${fm(td)}</b></div></div>
+<table><tr><th>Día</th><th>Entr.</th><th>Sal.</th><th>Trab.</th><th>Ajuste</th><th>Dif.</th><th>Notas</th></tr>${rows||'<tr><td colspan="7">Sin registros.</td></tr>'}</table>
+<p class="note">Fichadas manuales del mes: ${nm}. Las fichadas por GPS se validan contra el domicilio y el registro tiene control de integridad.</p>`}
+const ic={cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',kpi:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',hist:'<path d="M4 5h16M4 12h16M4 19h10"/>',sett:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'};
+function render(){$("app").innerHTML=tab==="home"?home():tab==="hist"?hist():tab==="kpi"?kpi():tab==="cal"?cal():tab==="sum"?resumen():sett();
+$("nav").innerHTML=[["home","Hoy"],["hist","Historial"],["kpi","KPIs"],["cal","Calendario"],["sett","Ajustes"]].map(([t,l])=>`<button class="${tab===t?"on":""}" onclick="tab='${t}';render()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[t]}</svg>${l}</button>`).join("");tick()}
+function tick(){const c=$("clock");if(!c)return;const n=new Date(),k=cur();c.textContent=pad(n.getHours())+":"+pad(n.getMinutes())+":"+pad(n.getSeconds());
+$("wk").textContent=dur(worked(k,+n));const d=diff(k,+n),e=$("df");e.textContent=fm(d);e.className=d>=0?"pos":"neg"}
+setInterval(tick,1000);render();startGeo();load();if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
